@@ -401,3 +401,6 @@ body{padding-bottom:72px}.cookie,.cookie-banner,.cookiebar{bottom:76px!important
 @media (max-width:760px){.cookie,.cookie-banner,.cookiebar{font-size:.8rem!important;padding:.6rem .75rem!important;max-height:30vh}.cookie .btn,.cookie button{padding:.4rem .9rem!important;min-height:40px}}
 .cta-box p{opacity:1!important;color:#fff}
 /* lseo:end */
+/* qa:cookie-strip-2 (גובר על כללים מאוחרים) */
+@media (max-width:640px){html body .cookie{bottom:var(--qa-fab-h,0px)!important;padding:.35rem .6rem!important;font-size:.72rem!important;max-height:none!important;inset-inline:0!important;border-radius:0!important;margin:0!important;max-width:none!important}
+html body .cookie .btn,html body .cookie button{padding:.3rem .65rem!important;min-height:32px!important;font-size:.72rem!important}}
