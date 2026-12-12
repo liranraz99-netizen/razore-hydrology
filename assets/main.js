@@ -36,7 +36,7 @@
 })();
 
 /* qa:mbar */
-(function(){if(document.querySelector('.qa-mbar'))return;var c=document.querySelector('a[href$="contact.html"]');var n=document.createElement('nav');n.className='qa-mbar';n.setAttribute('aria-label','יצירת קשר מהירה');n.innerHTML='<a class="qa-mbar-call" href="tel:+97236022210">חיוג 03-6022210</a><a class="qa-mbar-lead" href="'+(document.getElementById('quote')?'#quote':(c?c.getAttribute('href'):'contact.html'))+'">השארת פרטים</a>';document.body.appendChild(n);})();
+(function(){if(document.querySelector('.qa-mbar,.lseo-fab'))return;var c=document.querySelector('a[href$="contact.html"]');var n=document.createElement('nav');n.className='qa-mbar';n.setAttribute('aria-label','יצירת קשר מהירה');n.innerHTML='<a class="qa-mbar-call" href="tel:+97236022210">חיוג 03-6022210</a><a class="qa-mbar-lead" href="'+(document.getElementById('quote')?'#quote':(c?c.getAttribute('href'):'contact.html'))+'">השארת פרטים</a>';document.body.appendChild(n);})();
 
 /* qa:cookie-strip */
 (function(){function m(){var h=0;document.querySelectorAll('.lseo-fab,.callbar,.mob-cta,.qa-mbar').forEach(function(e){var r=e.getBoundingClientRect(),s=getComputedStyle(e);if(s.position==='fixed'&&s.display!=='none'&&r.height>0&&r.bottom>=innerHeight-2)h=Math.max(h,r.height);});document.documentElement.style.setProperty('--qa-fab-h',h+'px');}if(document.readyState!=='loading')m();else document.addEventListener('DOMContentLoaded',m);addEventListener('load',m);addEventListener('resize',m);})();
