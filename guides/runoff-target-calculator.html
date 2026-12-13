@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>מחשבון יעד ניהול נגר לפי תמ״א 1/8: הסבר וכלי הערכה | רזאור הידרולוגיה</title>
+<meta name="description" content="איך עובד מחשבון יעד נפח הנגר של מינהל התכנון לפי תמ״א 1/8, אילו נתוני קלט נדרשים, וכלי הערכה ראשונית לנפח נגר מהשטח האטום לפי נתונים שאתם מזינים.">
+<!-- TODO: canonical זמני עד לקביעת הדומיין הסופי -->
+<link rel="canonical" href="https://liranraz99-netizen.github.io/razore-hydrology/guides/runoff-target-calculator.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מחשבון יעד ניהול נגר לפי תמ״א 1/8: הסבר וכלי הערכה | רזאור הידרולוגיה"><meta property="og:description" content="איך עובד מחשבון יעד נפח הנגר של מינהל התכנון לפי תמ״א 1/8, אילו נתוני קלט נדרשים, וכלי הערכה ראשונית לנפח נגר מהשטח האטום לפי נתונים שאתם מזינים.">
+<meta property="og:url" content="https://liranraz99-netizen.github.io/razore-hydrology/guides/runoff-target-calculator.html"><meta property="og:site_name" content="הידרולוגיה וניהול מי נגר">
+<meta name="theme-color" content="#18214B">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="../assets/style.css">
+
+<style>.faq details{border:1px solid #d9e0dc;border-radius:10px;padding:.7rem 1rem;margin:.5rem 0;background:#fff}.faq summary{cursor:pointer;font-weight:700}.faq .ans p{margin:.6rem 0 0}ul.sources li{margin:.3rem 0}</style>
+<style>.calc{border:1px solid #d9e0dc;border-radius:14px;padding:1.2rem;margin:1.2rem 0;background:#fff}.calc fieldset{border:0;padding:0;margin:0}.calc legend{font-weight:800;margin-bottom:.6rem}.calc-row{margin-bottom:.9rem}.calc-row label{display:block;font-weight:700;margin-bottom:.25rem}.calc-row input{width:100%;max-width:18rem;padding:.6rem .7rem;border:1.5px solid #8a9a94;border-radius:8px;font:inherit}.calc-row small{display:block;color:#4a5a55;margin-top:.2rem}.calc-out{margin-top:1rem;padding:.9rem 1rem;border-radius:10px;background:#eef6f2}.calc-out:empty{display:none}.calc-note{font-size:.92em;color:#4a5a55}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "מחשבון יעד ניהול נגר לפי תמ״א 1/8", "description": "איך עובד מחשבון יעד נפח הנגר של מינהל התכנון לפי תמ״א 1/8, אילו נתוני קלט נדרשים, וכלי הערכה ראשונית לנפח נגר מהשטח האטום לפי נתונים שאתם מזינים.", "inLanguage": "he", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "mainEntityOfPage": "https://liranraz99-netizen.github.io/razore-hydrology/guides/runoff-target-calculator.html", "author": {"@type": "Person", "name": "ד״ר לירן רז", "url": "https://liranraz.co.il/"}, "publisher": {"@type": "Organization", "name": "רזאור הנדסה וייעוץ", "url": "https://liranraz99-netizen.github.io/razore-hydrology/", "telephone": "+972-3-6022210"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם התוצאה של הכלי הזה יכולה להיכנס להגשה?", "acceptedAnswer": {"@type": "Answer", "text": "לא. הגשה נשענת על המחשבון הרשמי של מינהל התכנון ועל מסמכי היועץ. הכלי כאן נועד להערכה ולהשוואת חלופות."}}, {"@type": "Question", "name": "למה הכלי לא ממלא עובי גשם אוטומטית?", "acceptedAnswer": {"@type": "Answer", "text": "כי הערך תלוי באזור הגשם ובשיטה של המחשבון הרשמי. לא רצינו להציג מספר שלא בדקנו מול המקור."}}, {"@type": "Question", "name": "על אילו תוכניות חל יעד הנגר?", "acceptedAnswer": {"@type": "Answer", "text": "לפי הוראות תמ״א 1/8, על תוכנית מפורטת הכוללת בינוי. ההוראה חלה שנה מכניסת השינוי לתוקף."}}, {"@type": "Question", "name": "מה ההבדל בין תוכנית של עד 5 דונם לתוכנית גדולה יותר?", "acceptedAnswer": {"@type": "Answer", "text": "בעד 5 דונם המחשבון מחשב יעד אגירה זמנית וספיקת יציאה מופחתת. מעל 5 דונם הוא מחשב נפח לניהול, ונדרש גם מסמך ניהול נגר וניקוז לפי נספח ב4."}}, {"@type": "Question", "name": "מי מכין את מסמך ניהול הנגר?", "acceptedAnswer": {"@type": "Answer", "text": "יועץ הידרולוגיה או ניקוז, בתיאום עם צוות התכנון. במקרים מסוימים נדרשת התייעצות עם רשות המים."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://liranraz99-netizen.github.io/razore-hydrology/"}, {"@type": "ListItem", "position": 2, "name": "מחשבון יעד ניהול נגר", "item": "https://liranraz99-netizen.github.io/razore-hydrology/guides/runoff-target-calculator.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן הראשי</a>
+<div class="groupbar" role="region" aria-label="קבוצת רזאור"><div class="wrap"><span>רזאור הנדסה וייעוץ | ויטל הררי מתכננים ויועצים</span>
+<nav aria-label="אתרי הקבוצה">
+<a href="https://vital-harari.co.il/">בנייה ירוקה</a><a href="https://liranraz99-netizen.github.io/razore-noise/">אקוסטיקה</a><a href="https://liranraz99-netizen.github.io/razore-radiation/">קרינה</a><a href="../index.html" aria-current="true">הידרולוגיה</a>
+</nav></div></div>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/brand/razore-logo-dark.svg" alt="קבוצת רזאור" width="135" height="40"><span class="brand-sep" aria-hidden="true"></span><span><b>הידרולוגיה וניהול מי נגר</b><small>הנדסה וייעוץ בנייה ירוקה וסביבה</small></span></a>
+<button class="navtoggle" aria-expanded="false" aria-controls="mainnav" aria-label="פתיחת תפריט"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<nav id="mainnav" class="mainnav" aria-label="ניווט ראשי"><ul><li><a href="../index.html#services">שירותים</a></li><li><a href="../articles/index.html">מאמרים</a></li><li><a href="../expert.html">המומחה</a></li><li><a href="../sample-reports.html">דוחות לדוגמה</a></li><li><a href="../contact.html">צור קשר</a></li><li><a class="btn btn-primary" href="tel:+97236022210">חייגו 03-6022210</a></li></ul></nav>
+</div></header>
+<main id="main"><section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="../index.html">ראשי</a></li><li aria-current="page">מחשבון יעד ניהול נגר</li></ol></nav><h1>מחשבון יעד ניהול נגר לפי תמ״א 1/8</h1></div></section><div class="wrap prose narrow legal-page">
+<h2 id="how">איך משתמשים בכלי</h2>
+
+<p>יש כאן שני דברים שונים, וחשוב להפריד ביניהם.</p>
+<ol>
+<li><strong>המחשבון הרשמי.</strong> לפי <a class="ext" href="https://www.gov.il/BlobFolder/guide/desalination_tama_34/he/Local_committees_Tama-regulations-1-8-signed.pdf" target="_blank" rel="noopener">הוראות תמ״א 1/8</a>, בתוכנית מפורטת הכוללת בינוי יחושב יעד נפח נגר מינימלי באמצעות מחשבון, לפי עובי גשם יממתי בתקופת חזרה של 1:50, התכסית, המיקום ומקדם הנגר. <a class="ext" href="https://www.gov.il/he/departments/general/upper_runoff" target="_blank" rel="noopener">המחשבון של מינהל התכנון</a> הוא הכלי שהיעד שלו מחייב.</li>
+<li><strong>כלי ההערכה בעמוד הזה.</strong> הוא מיועד לשלב שלפני כן: לבדוק סדר גודל, להשוות בין חלופות תכסית ולהבין איך כל נתון משפיע. הוא לא מחליף את המחשבון הרשמי ולא מניח נתונים מראש.</li>
+</ol>
+<p>מזינים את ארבעת הנתונים ולוחצים על &quot;חישוב הערכה&quot;. הכלי מחשב נפח במטרים מעוקבים ומציג הערה לפי שטח התוכנית.</p>
+
+
+<form class="calc" id="runoff-calc" novalidate aria-describedby="runoff-note">
+<fieldset><legend>נתוני הפרויקט</legend>
+<div class="calc-row"><label for="rc-area">שטח התוכנית (דונם)</label><input id="rc-area" type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" required></div>
+<div class="calc-row"><label for="rc-imp">שטח אטום מוצע (מ״ר)</label><input id="rc-imp" type="number" min="0" step="1" inputmode="decimal" dir="ltr" required><small>גגות, ריצוף ומשטחים אטומים אחרים.</small></div>
+<div class="calc-row"><label for="rc-rain">עובי גשם לתכנון (מ״מ)</label><input id="rc-rain" type="number" min="0" step="0.1" inputmode="decimal" dir="ltr" required><small>הזינו את הערך לאזור הגשם שלכם מתוך המחשבון הרשמי או מהיועץ ההידרולוגי. הכלי לא מניח ערך מראש.</small></div>
+<div class="calc-row"><label for="rc-c">מקדם נגר לשטח האטום (בין 0 ל־1)</label><input id="rc-c" type="number" min="0" max="1" step="0.01" inputmode="decimal" dir="ltr" required><small>לפי ההנחיות שחלות על הפרויקט. הכלי לא מניח ערך מראש.</small></div>
+</fieldset>
+<button class="btn btn-primary" type="submit">חישוב הערכה</button>
+<div class="calc-out" id="rc-out" role="status" aria-live="polite" tabindex="-1"></div>
+<p class="calc-note" id="runoff-note">זו הערכה ראשונית בלבד, לפי הנוסחה הפשוטה: עובי גשם כפול שטח אטום כפול מקדם נגר. היעד המחייב מחושב במחשבון של מינהל התכנון.</p>
+</form>
+
+<script src="../assets/runoff-calc.js" defer></script>
+<h2 id="inputs">נתוני הקלט</h2>
+
+<p>לפי <a class="ext" href="https://www.gov.il/BlobFolder/policy/policy_doc_runoff/he/Water_Energy_Communication_tama1-8_approved_Version_0823.pdf" target="_blank" rel="noopener">מסמך ההסבר של מינהל התכנון לתמ״א 1/8</a>, המחשבון הרשמי מבקש:</p>
+<ul class="check">
+<li><strong>שטח התוכנית בדונם.</strong></li>
+<li><strong>שטח התכסית האטומה המוצעת.</strong></li>
+<li><strong>אזור הגשם</strong> שבו נמצאת התוכנית.</li>
+<li><strong>סוג הקרקע הדומיננטי.</strong> את קבוצות הקרקע אפשר לבדוק ב<a class="ext" href="https://data.gov.il/dataset/soil_groups" target="_blank" rel="noopener">שכבת קבוצות הקרקע במאגר המידע הממשלתי</a>.</li>
+</ul>
+<p>בכלי ההערכה שלנו אזור הגשם וסוג הקרקע מתורגמים לשני נתונים שאתם מזינים בעצמכם: עובי הגשם לתכנון ומקדם הנגר. כך אפשר לראות את הקשר בין הנתונים בלי לנחש ערכים.</p>
+
+<h2 id="result">איך קוראים את התוצאה</h2>
+
+<p>התוצאה היא נפח מי הנגר שצפוי לזרום מהשטח האטום באירוע הגשם שהזנתם, במטרים מעוקבים. זה הנפח שתמהיל האמצעים בפרויקט צריך לנהל: חלחול, השהיה, אגירה או החדרה.</p>
+<p>לצד הנפח מוצגת הערה לפי שטח התוכנית. לפי <a class="ext" href="https://www.gov.il/BlobFolder/generalpage/tama1-about/he/horaot_tama1_072026.pdf" target="_blank" rel="noopener">הנוסח המשולב של הוראות תמ״א 1</a>, בתוכנית של עד 5 דונם המחשבון מחשב יעד אגירה זמנית וספיקת יציאה מופחתת, ובתוכנית של יותר מ־5 דונם הוא מחשב את הנפח שיש לנהל. בתוכניות של יותר מ־5 דונם נדרש גם מסמך ניהול נגר וניקוז לפי נספח ב4.</p>
+<p>אם משנים את השטח האטום ורואים שהנפח יורד, זה סימן שכדאי לבחון שוב את התכסית, שטחי גינון או ריצוף מחלחל, עוד לפני שמתכננים מתקנים.</p>
+
+<h2 id="limits">מגבלות והבהרות</h2>
+
+<ul>
+<li>הכלי לא מכיר את אזורי הגשם ואת מקדמי הקרקע של המחשבון הרשמי. הערכים שתזינו הם האחריות שלכם או של היועץ.</li>
+<li>הנוסחה היא קירוב פשוט. המחשבון הרשמי מביא בחשבון גם את המיקום ואת סוג הקרקע לפי השיטה שנקבעה בתמ״א.</li>
+<li>היעד בתמ״א הוא מינימום. תוכנית, הנחיות מרחביות או רשות הניקוז יכולות לדרוש יותר.</li>
+<li>לפי <a class="ext" href="https://www.gov.il/he/departments/general/tama1-about" target="_blank" rel="noopener">עמוד תמ״א 1 של מינהל התכנון</a>, שינוי 1/8 אושר ב־31.08.2023, ושינוי 1/7 שאושר בפברואר 2026 כלל עדכון של המחשבון. לפני הגשה יש לוודא שמשתמשים בגרסה העדכנית.</li>
+<li>הכלי לא שומר ולא שולח את הנתונים שהזנתם. החישוב נעשה בדפדפן בלבד.</li>
+</ul>
+
+<h2 id="next">מה עושים אחרי החישוב</h2>
+
+<ol>
+<li>מריצים את <a class="ext" href="https://www.gov.il/he/departments/general/upper_runoff" target="_blank" rel="noopener">המחשבון הרשמי של מינהל התכנון</a> עם נתוני התוכנית.</li>
+<li>בוחרים תמהיל אמצעים. <a class="ext" href="https://www.gov.il/BlobFolder/policy/policy_doc_runoff/he/basket_measures_managing_carpentry.pdf" target="_blank" rel="noopener">סל האמצעים לניהול נגר</a> מרכז את האפשרויות המקובלות.</li>
+<li>בודקים אם התוכנית נמצאת באזור רגיש להחדרה או באזור חשוד בזיהום מי תהום. במקרים כאלה נדרש תיאום עם רשות המים, לפי <a class="ext" href="https://www.gov.il/he/pages/collaboration" target="_blank" rel="noopener">הנחיות רשות המים לתיאום תוכניות</a>.</li>
+<li>מכינים מסמך ניהול נגר וניקוז כשהוא נדרש, ומטמיעים את האמצעים בתוכנית ובנספח הניקוז להיתר.</li>
+</ol>
+<p>מידע רקע נוסף מופיע ב<a class="ext" href="https://www.gov.il/he/departments/policies/policy_doc_runoff" target="_blank" rel="noopener">עמוד המדיניות לניהול נגר של מינהל התכנון</a>. למדריך על נספח הניקוז עצמו: <a href="drainage-appendix-practical-guide.html">המדריך המעשי לנספח ניקוז</a>.</p>
+
+<h2 id="faq">שאלות נפוצות</h2>
+<div class="faq"><details><summary>האם התוצאה של הכלי הזה יכולה להיכנס להגשה?</summary><div class="ans"><p>לא. הגשה נשענת על המחשבון הרשמי של מינהל התכנון ועל מסמכי היועץ. הכלי כאן נועד להערכה ולהשוואת חלופות.</p></div></details><details><summary>למה הכלי לא ממלא עובי גשם אוטומטית?</summary><div class="ans"><p>כי הערך תלוי באזור הגשם ובשיטה של המחשבון הרשמי. לא רצינו להציג מספר שלא בדקנו מול המקור.</p></div></details><details><summary>על אילו תוכניות חל יעד הנגר?</summary><div class="ans"><p>לפי הוראות תמ״א 1/8, על תוכנית מפורטת הכוללת בינוי. ההוראה חלה שנה מכניסת השינוי לתוקף.</p></div></details><details><summary>מה ההבדל בין תוכנית של עד 5 דונם לתוכנית גדולה יותר?</summary><div class="ans"><p>בעד 5 דונם המחשבון מחשב יעד אגירה זמנית וספיקת יציאה מופחתת. מעל 5 דונם הוא מחשב נפח לניהול, ונדרש גם מסמך ניהול נגר וניקוז לפי נספח ב4.</p></div></details><details><summary>מי מכין את מסמך ניהול הנגר?</summary><div class="ans"><p>יועץ הידרולוגיה או ניקוז, בתיאום עם צוות התכנון. במקרים מסוימים נדרשת התייעצות עם רשות המים.</p></div></details></div>
+<h2 id="sources">מקורות רשמיים</h2>
+<ul class="sources"><li><a class="ext" href="https://www.gov.il/BlobFolder/guide/desalination_tama_34/he/Local_committees_Tama-regulations-1-8-signed.pdf" target="_blank" rel="noopener">הוראות תמ״א 1/8, ניהול נגר</a></li><li><a class="ext" href="https://www.gov.il/BlobFolder/policy/policy_doc_runoff/he/Water_Energy_Communication_tama1-8_approved_Version_0823.pdf" target="_blank" rel="noopener">מסמך הסבר לתמ״א 1/8, מינהל התכנון</a></li><li><a class="ext" href="https://www.gov.il/he/departments/general/upper_runoff" target="_blank" rel="noopener">מחשבון יעד נפח נגר, מינהל התכנון</a></li><li><a class="ext" href="https://www.gov.il/he/departments/policies/policy_doc_runoff" target="_blank" rel="noopener">מדיניות ניהול נגר, מינהל התכנון</a></li><li><a class="ext" href="https://www.gov.il/BlobFolder/generalpage/tama1-about/he/horaot_tama1_072026.pdf" target="_blank" rel="noopener">נוסח משולב של הוראות תמ״א 1</a></li><li><a class="ext" href="https://www.gov.il/BlobFolder/policy/policy_doc_runoff/he/basket_measures_managing_carpentry.pdf" target="_blank" rel="noopener">סל אמצעים לניהול נגר</a></li><li><a class="ext" href="https://www.gov.il/he/pages/collaboration" target="_blank" rel="noopener">הנחיות לתיאום תוכניות עם רשות המים</a></li><li><a class="ext" href="https://data.gov.il/dataset/soil_groups" target="_blank" rel="noopener">קבוצות קרקע, מאגר המידע הממשלתי</a></li></ul>
+<p class="small">המדריך נועד להסבר כללי ואינו מחליף בדיקה של הוראות התוכנית, תיק המידע והדין העדכני. נכתב בהובלת ד״ר לירן רז. עדכון אחרון: דצמבר 2026.</p>
+</div></main><section class="strip360" aria-label="תחומי הקבוצה"><div class="wrap"><h2>מעטפת ייעוץ ותכנון <bdi dir="ltr">360°</bdi> תחת קורת גג אחת</h2>
+<!-- TODO: לקשר כל תחום לאתר התחום -->
+<ul class="fields"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c5 2 7 6 6 11-4 1-8-1-9-5M6 21c2-6 5-9 9-11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>בנייה ירוקה ואוגדנים</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20V9l5-4 5 4v11M10 14h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ייעוץ וסקרים סביבתיים</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>אשפה ופסולת</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מיקרו־אקלים</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 5 14h6l-1 8 8-12h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>סקר אנרגיה ואנרגיות מתחדשות</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>אנרגיה ובידוד תרמי</span></li><li class="cur"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>הידרולוגיה ואיטום</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>קרינה ואקוסטיקה</span></li></ul><img class="combined" src="../assets/brand/razore-vital-combined.webp" alt="רזאור הנדסה וייעוץ | ויטל הררי מתכננים ויועצים" width="450" height="75" loading="lazy"></div></section>
+<footer class="site-footer"><div class="wrap">
+<div class="cols">
+<div><img class="flogo" src="../assets/brand/razore-logo-light.svg" alt="קבוצת רזאור" width="152" height="45" loading="lazy"><p class="fbrand">הידרולוגיה וניהול מי נגר</p><p>קבוצת רזאור · ויטל הררי</p><p>מהנדסים מומחים בפיקוח ד״ר. כל היועצים תחת קורת גג אחת.</p></div>
+<div><h2>שירותים</h2><ul><li><a href="../services/runoff-appendix-plan.html">נספח ניקוז וניהול נגר לתוכנית (תב״ע)</a></li><li><a href="../services/runoff-permit.html">נספח ניהול מי נגר להיתר בנייה</a></li><li><a href="../services/infiltration.html">החדרה, חלחול והשהיה של מי נגר</a></li><li><a href="../services/flood-risk.html">סיכוני הצפה ותוכנית ניקוז</a></li><li><a href="../services/wsud.html">תכנון עירוני רגיש מים ותשתית כחולה-ירוקה</a></li></ul></div>
+<div><h2>מידע</h2><ul><li><a href="../articles/index.html">מאמרים ומחקרים</a></li><li><a href="../sample-reports.html">דוחות לדוגמה</a></li><li><a href="../expert.html">ד״ר לירן רז</a></li><li><a href="../accessibility.html">הצהרת נגישות</a></li><li><a href="../resources.html">מסמכים רשמיים להורדה</a></li><li><a href="../privacy.html">מדיניות פרטיות</a></li></ul></div>
+<div><h2>יצירת קשר</h2><ul><li><a href="tel:+97236022210">טלפון: 03-6022210</a></li>
+<!-- TODO: לאשר את כתובת הדוא״ל -->
+<li><a href="mailto:info@razore.co.il">info@razore.co.il</a></li>
+<!-- TODO: מספר וואטסאפ טרם התקבל -->
+<li><a href="../contact.html">טופס פנייה</a></li></ul></div>
+</div>
+<!--lseo:mega--><nav class="lseo-mega" aria-label="ניווט מורחב באתר"><div><h2>שירותים נוספים</h2><ul><li><a href="../services/runoff-appendix-plan.html">נספח ניקוז לתב״ע</a></li><li><a href="../services/infiltration.html">החדרה והשהיה</a></li><li><a href="../services/wsud.html">תכנון רגיש מים</a></li><li><a href="../sample-reports.html">דוחות לדוגמה</a></li></ul></div><div><h2>מדריכים ותקנות</h2><ul><li><a href="../guides/drainage-appendix-practical-guide.html">מדריך נספח ניקוז</a></li><li><a href="../guides/runoff-target-calculator.html">מחשבון יעד נגר</a></li><li><a href="../articles/planning-administration-runoff-policy.html">מדיניות הנגר של מינהל התכנון</a></li><li><a href="../resources.html">מסמכים רשמיים</a></li></ul></div><div><h2>אזורי שירות</h2><ul><li><a href="../areas/index.html">כל הערים</a></li><li><a href="../areas/flood-jerusalem.html">ירושלים</a></li><li><a href="../areas/runoff-tel-aviv-yafo.html">תל אביב־יפו</a></li><li><a href="../areas/flood-haifa.html">חיפה</a></li><li><a href="../areas/flood-eilat.html">אילת</a></li><li><a href="../areas/flood-beer-sheva.html">באר שבע</a></li></ul></div><div><h2>אתרי הקבוצה</h2><ul><li><a href="https://vital-harari.co.il/">בנייה ירוקה ואנרגיה</a></li><li><a href="https://liranraz99-netizen.github.io/razore-noise/">אקוסטיקה ורעש</a></li><li><a href="https://liranraz99-netizen.github.io/razore-radiation/">קרינה</a></li><li><a href="https://microclimate.co.il/">מיקרו־אקלים</a></li><li><a href="https://getsafe.co.il/">סביבה ובטיחות – getsafe</a></li><li><a href="../accessibility.html">נגישות</a></li><li><a href="../privacy.html">פרטיות</a></li></ul></div></nav><!--/lseo:mega--><p class="legal">© 2026 קבוצת רזאור · ויטל הררי. התוכן באתר הוא מידע כללי ואינו מחליף ייעוץ הנדסי לפרויקט מסוים.</p>
+<div class="legal-id"><p><strong>רזאור הנדסה וייעוץ בע״מ</strong> · ז׳בוטינסקי 61, ב.ס.ר סיטי C, קומה 23, פתח תקווה · טלפון: <a href="tel:+97236022210" dir="ltr">03-6022210</a> · דוא״ל: <a href="mailto:info@razore.co.il" dir="ltr">info@razore.co.il</a></p><p><a href="../accessibility.html">הצהרת נגישות</a> · <a href="../privacy.html">מדיניות פרטיות</a> · <a data-rg-link href="../gallery.html">גלריית הדמיות</a> · <a href="../terms.html">תנאי שימוש</a></p></div></div></footer>
+<div class="cookie" id="cookie" role="region" aria-label="הודעת עוגיות"><p>האתר אינו משתמש בעוגיות מעקב או פרסום. נשמרת רק העדפה טכנית אחת כדי שההודעה הזו לא תוצג שוב. <a href="../privacy.html">מדיניות הפרטיות</a></p><button class="btn btn-primary" id="cookie-ok">הבנתי</button></div>
+<script src="../assets/main.js" defer></script>
+<aside class="lseo-fab" aria-label="יצירת קשר מהיר"><a class="lseo-fab-call" href="tel:+97236022210">התקשרו 03-6022210</a><a class="lseo-fab-lead" href="../index.html#lead-top">השאירו פרטים</a></aside>
+</body></html>
